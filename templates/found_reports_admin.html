@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Admin - Lost Reports</title>
+    <title>Admin - Found Reports</title>
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
     <link rel="stylesheet" href="{{ url_for('static', filename='css/global.css') }}">
     <style>
@@ -66,8 +66,8 @@
             }
 
                 .search-box input:focus {
-                    border-color: #f39c12;
-                    box-shadow: 0 0 5px rgba(243, 156, 18, 0.2);
+                    border-color: #3498db;
+                    box-shadow: 0 0 5px rgba(52, 152, 219, 0.2);
                 }
 
             .search-box i {
@@ -127,7 +127,7 @@
             font-size: 14px;
             white-space: nowrap;
             font-weight: 700;
-            border-bottom: 3px solid #f39c12;
+            border-bottom: 3px solid #3498db;
         }
 
             .admin-table th:first-child {
@@ -178,16 +178,16 @@
             min-width: 110px;
         }
 
-        .status-lost {
-            background-color: rgba(243, 156, 18, 0.15);
-            color: var(--danger, #e74c3c);
-            border: 1px solid var(--danger, #e74c3c);
+        .status-stored {
+            background-color: rgba(52, 152, 219, 0.15);
+            color: #3498db;
+            border: 1px solid #3498db;
         }
 
         .status-claimed {
-            border-color: #3498db;
-            color: #3498db;
-            background-color: rgba(52, 152, 219, 0.15);
+            border-color: #2ecc71;
+            color: #2ecc71;
+            background-color: rgba(46, 204, 113, 0.15);
         }
 
         .delivery-done {
@@ -285,7 +285,7 @@
 
         .detail-label {
             font-weight: bold;
-            color: var(--danger, #e74c3c);
+            color: #3498db;
         }
 
         .detail-value {
@@ -301,7 +301,7 @@
         }
 
         .btn-save {
-            background-color: #f39c12;
+            background-color: #3498db;
             color: white;
             border: none;
             padding: 10px 20px;
@@ -399,7 +399,7 @@
 
         body.dark-mode .modal-box {
             background-color: #1A2235;
-            border-top: 5px solid var(--danger);
+            border-top: 5px solid #3498db;
         }
 
         body.dark-mode .detail-row {
@@ -422,8 +422,8 @@
         </div>
         <ul>
             <li><a href="{{ url_for('admin_dashboard') }}" class="auto-trans" data-ar="لوحة القيادة">لوحة القيادة</a></li>
-            <li><a href="{{ url_for('lost_reports_admin') }}" class="active auto-trans" data-ar="المفقودات">المفقودات</a></li>
-            <li><a href="{{ url_for('found_reports_admin') }}" class="auto-trans" data-ar="المعثورات">المعثورات</a></li>
+            <li><a href="{{ url_for('lost_reports_admin') }}" class="auto-trans" data-ar="المفقودات">المفقودات</a></li>
+            <li><a href="{{ url_for('found_reports_admin') }}" class="active auto-trans" data-ar="المعثورات">المعثورات</a></li>
             <li><a href="{{ url_for('matches') }}" class="auto-trans" data-ar="المطابقات">المطابقات</a></li>
             <li><a href="{{ url_for('staff_manage') }}" class="auto-trans" data-ar="الموظفين">الموظفين</a></li>
             <hr style="border-color: rgba(255,255,255,0.1); margin: 20px 0;">
@@ -436,8 +436,8 @@
     <div class="main-content">
         <header class="admin-header">
             <div>
-                <h2><i class="fa-solid fa-heart-crack" style="color: var(--danger, #e74c3c);"></i> <span class="auto-trans" data-ar="إدارة المفقودات">إدارة المفقودات</span></h2>
-                <p class="auto-trans" data-ar="تتبع عمليات البحث وتسليم الأغراض المفقودة لأصحابها">تتبع عمليات البحث وتسليم الأغراض المفقودة لأصحابها</p>
+                <h2><i class="fa-solid fa-box-open" style="color: #3498db;"></i> <span class="auto-trans" data-ar="إدارة المعثورات">إدارة المعثورات</span></h2>
+                <p class="auto-trans" data-ar="تتبع الأغراض التي تم العثور عليها وتخزينها في المطار">تتبع الأغراض التي تم العثور عليها وتخزينها في المطار</p>
             </div>
         </header>
 
@@ -451,26 +451,26 @@
 
         <div class="table-container">
             <div class="table-header-bar">
-                <h4 class="table-title auto-trans" data-ar="سجل المفقودات الحالي">سجل المفقودات الحالي</h4>
+                <h4 class="table-title auto-trans" data-ar="سجل المعثورات الحالي">سجل المعثورات الحالي</h4>
                 <div class="header-actions">
                     <div class="search-box">
                         <i class="fa-solid fa-search"></i>
                         <input type="text" id="searchInput" placeholder="ابحث بالاسم، الغرض، أو رقم البلاغ..." onkeyup="filterTable()">
                     </div>
-                    <button class="btn-export" onclick="exportTableToExcel('lostTable', 'Lost_Reports')">
+                    <button class="btn-export" onclick="exportTableToExcel('foundTable', 'Found_Reports')">
                         <i class="fa-solid fa-file-excel"></i> <span class="auto-trans" data-ar="تصدير إلى Excel">تصدير إلى Excel</span>
                     </button>
                 </div>
             </div>
 
-            <table class="admin-table" id="lostTable">
+            <table class="admin-table" id="foundTable">
                 <thead>
                     <tr>
                         <th class="auto-trans" data-ar="رقم البلاغ">رقم البلاغ</th>
-                        <th class="auto-trans" data-ar="صاحب البلاغ">صاحب البلاغ</th>
-                        <th class="auto-trans" data-ar="الغرض المفقود">الغرض المفقود</th>
-                        <th class="auto-trans" data-ar="المكان والتاريخ">المكان والتاريخ</th>
-                        <th class="auto-trans" data-ar="حالة البحث">حالة البحث</th>
+                        <th class="auto-trans" data-ar="المُسلم للغرض">المُسلم للغرض</th>
+                        <th class="auto-trans" data-ar="الغرض المعثور عليه">الغرض المعثور عليه</th>
+                        <th class="auto-trans" data-ar="مكان وتاريخ العثور">مكان وتاريخ العثور</th>
+                        <th class="auto-trans" data-ar="حالة الغرض">حالة الغرض</th>
                         <th class="auto-trans" data-ar="حالة التسليم">حالة التسليم</th>
                         <th class="no-export auto-trans" data-ar="الإجراءات">الإجراءات</th>
                     </tr>
@@ -478,39 +478,37 @@
                 <tbody>
                     {% for item in items %}
                     <tr>
-                        <td><strong>#LST-{{ item.id }}</strong></td>
-                        <td style="font-weight: bold;"><span class="auto-trans" data-ar="{{ item.reporter_name }}">{{ item.reporter_name }}</span></td>
+                        <td><strong>#FND-{{ item.id }}</strong></td>
+                        <td style="font-weight: bold;"><span class="auto-trans" data-ar="{{ item.finder_name }}">{{ item.finder_name }}</span></td>
                         <td><span class="auto-trans" data-ar="{{ item.item_name }}">{{ item.item_name }}</span><br><span class="sub-text auto-trans" data-ar="{{ item.category }}">{{ item.category }}</span></td>
-                        <td><span class="auto-trans" data-ar="{{ item.location }}">{{ item.location }}</span><br><span class="sub-text auto-trans" data-ar="{{ item.date_lost }}">{{ item.date_lost }}</span></td>
+                        <td><span class="auto-trans" data-ar="{{ item.location }}">{{ item.location }}</span><br><span class="sub-text auto-trans" data-ar="{{ item.date_found }}">{{ item.date_found }}</span></td>
                         <td>
-                            {% if item.status == 'Searching' %}
-                            <span class="status-badge status-lost"><i class="fa-solid fa-magnifying-glass"></i> <span class="auto-trans" data-ar="جاري البحث عن المفقود">جاري البحث عن المفقود</span></span>
-                            {% elif item.status == 'Found' %}
-                            <span class="status-badge status-claimed" style="background-color: rgba(46, 204, 113, 0.15); color: #2ecc71; border-color: #2ecc71;"><i class="fa-solid fa-warehouse"></i> <span class="auto-trans" data-ar="جاري البحث عن المالك (في المستودع)">جاري البحث عن المالك (في المستودع)</span></span>
+                            {% if item.status == 'Stored' or item.status == 'Found' %}
+                            <span class="status-badge status-stored"><i class="fa-solid fa-warehouse"></i> <span class="auto-trans" data-ar="في المستودع">في المستودع</span></span>
+                            {% elif item.status == 'Delivered' %}
+                            <span class="status-badge status-claimed" style="background-color: #3498db; color: white;"><i class="fa-solid fa-handshake"></i> <span class="auto-trans" data-ar="تم التسليم">تم التسليم</span></span>
                             {% else %}
-                            <span class="status-badge status-claimed"><i class="fa-solid fa-check-double"></i> <span class="auto-trans" data-ar="تم تأكيد المالك (بانتظار التسليم)">تم تأكيد المالك (بانتظار التسليم)</span></span>
+                            <span class="status-badge status-claimed"><i class="fa-solid fa-check-double"></i> <span class="auto-trans" data-ar="تم التأكد من المالك">تم التأكد من المالك</span></span>
                             {% endif %}
                         </td>
                         <td>
                             {% if item.status == 'Delivered' %}
-                            <span class="status-badge delivery-done"><i class="fa-solid fa-handshake"></i> <span class="auto-trans" data-ar="تم التسليم">تم التسليم</span></span>
-                            {% elif item.status == 'Searching' %}
-                            <span class="status-badge delivery-not" style="background-color: #e74c3c;"><i class="fa-solid fa-times"></i> <span class="auto-trans" data-ar="غير متوفر">غير متوفر</span></span>
+                            <span class="status-badge delivery-done"><i class="fa-solid fa-check"></i> <span class="auto-trans" data-ar="مُسلم للمالك">مُسلم للمالك</span></span>
                             {% else %}
                             <span class="status-badge delivery-not"><i class="fa-solid fa-box"></i> <span class="auto-trans" data-ar="في المستودع">في المستودع</span></span>
                             {% endif %}
                         </td>
                         <td class="no-export">
                             <div class="action-btns">
-                                <button type="button" class="btn-icon btn-view" onclick="openViewModal('{{ item.item_name|replace("'", "\\'") }}', '{{ item.category|replace("'", "\\'") }}', '{{ item.color|replace("'", "\\'") }}', '{{ item.location|replace("'", "\\'") }}', '{{ item.date_lost|replace("'", "\\'") }}', '{{ item.description|replace('\n', ' ')|replace('\r', '')|replace("'", "\\'") }}', '{{ item.reporter_name|replace("'", "\\'") }}', '{{ item.image_file|replace("'", "\\'") }}')"><i class="fa-solid fa-eye"></i></button>
+                                <button type="button" class="btn-icon btn-view" onclick="openViewModal('{{ (item.item_name or '')|string|replace('\n', ' ')|replace('\r', '')|replace('\'', '\\\'')|replace('\"', '&quot;') }}', '{{ (item.category or '')|string|replace('\n', ' ')|replace('\r', '')|replace('\'', '\\\'')|replace('\"', '&quot;') }}', '{{ (item.color or '')|string|replace('\n', ' ')|replace('\r', '')|replace('\'', '\\\'')|replace('\"', '&quot;') }}', '{{ (item.location or '')|string|replace('\n', ' ')|replace('\r', '')|replace('\'', '\\\'')|replace('\"', '&quot;') }}', '{{ (item.date_found or '')|string|replace('\n', ' ')|replace('\r', '')|replace('\'', '\\\'')|replace('\"', '&quot;') }}', '{{ (item.description or '')|string|replace('\n', ' ')|replace('\r', '')|replace('\'', '\\\'')|replace('\"', '&quot;') }}', '{{ (item.finder_name or '')|string|replace('\n', ' ')|replace('\r', '')|replace('\'', '\\\'')|replace('\"', '&quot;') }}', '{{ (item.image_file or 'default.jpg')|string|replace('\n', ' ')|replace('\r', '')|replace('\'', '\\\'')|replace('\"', '&quot;') }}')"><i class="fa-solid fa-eye"></i></button>
                                 <button type="button" class="btn-icon btn-edit" onclick="openEditModal({{ item.id }}, '{{ item.status }}')"><i class="fa-solid fa-pen-to-square"></i></button>
                             </div>
                         </td>
                     </tr>
                     {% else %}
                     <tr>
-                        <td colspan="7" style="text-align: center; padding: 30px; font-weight: bold; color: gray;" class="auto-trans" data-ar="لا توجد بلاغات مفقودات حالياً.">
-                            لا توجد بلاغات مفقودات حالياً.
+                        <td colspan="7" style="text-align: center; padding: 30px; font-weight: bold; color: gray;" class="auto-trans" data-ar="لا توجد بلاغات معثورات حالياً.">
+                            لا توجد بلاغات معثورات حالياً.
                         </td>
                     </tr>
                     {% endfor %}
@@ -521,15 +519,15 @@
 
     <div class="modal-overlay" id="viewModal">
         <div class="modal-box">
-            <h3 style="color: var(--danger, #e74c3c); margin-bottom: 15px;"><i class="fa-solid fa-circle-info"></i> <span class="auto-trans" data-ar="تفاصيل المفقود">تفاصيل المفقود</span></h3>
+            <h3 style="color: #3498db; margin-bottom: 15px;"><i class="fa-solid fa-circle-info"></i> <span class="auto-trans" data-ar="تفاصيل المعثور عليه">تفاصيل المعثور عليه</span></h3>
             <img id="viewImage" src="" alt="صورة الغرض" class="item-image-preview" onerror="this.src='{{ url_for('static', filename='uploads/default.jpg') }}'">
 
             <div class="detail-row"><span class="detail-label auto-trans" data-ar="اسم الغرض:">اسم الغرض:</span><span class="detail-value auto-trans" id="viewName" data-ar=""></span></div>
             <div class="detail-row"><span class="detail-label auto-trans" data-ar="الفئة:">الفئة:</span><span class="detail-value auto-trans" id="viewCategory" data-ar=""></span></div>
             <div class="detail-row"><span class="detail-label auto-trans" data-ar="اللون:">اللون:</span><span class="detail-value auto-trans" id="viewColor" data-ar=""></span></div>
-            <div class="detail-row"><span class="detail-label auto-trans" data-ar="مكان الفقدان:">مكان الفقدان:</span><span class="detail-value auto-trans" id="viewLocation" data-ar=""></span></div>
-            <div class="detail-row"><span class="detail-label auto-trans" data-ar="تاريخ الفقدان:">تاريخ الفقدان:</span><span class="detail-value auto-trans" id="viewDate" data-ar=""></span></div>
-            <div class="detail-row"><span class="detail-label auto-trans" data-ar="اسم المُبلِغ:">اسم المُبلِغ:</span><span class="detail-value auto-trans" id="viewFinder" data-ar=""></span></div>
+            <div class="detail-row"><span class="detail-label auto-trans" data-ar="مكان العثور:">مكان العثور:</span><span class="detail-value auto-trans" id="viewLocation" data-ar=""></span></div>
+            <div class="detail-row"><span class="detail-label auto-trans" data-ar="تاريخ العثور:">تاريخ العثور:</span><span class="detail-value auto-trans" id="viewDate" data-ar=""></span></div>
+            <div class="detail-row"><span class="detail-label auto-trans" data-ar="اسم المُسلم:">اسم المُسلم:</span><span class="detail-value auto-trans" id="viewFinder" data-ar=""></span></div>
             <div style="margin-top: 15px;">
                 <span class="detail-label auto-trans" data-ar="الوصف الإضافي:">الوصف الإضافي:</span>
                 <p class="detail-value auto-trans" id="viewDesc" data-ar="" style="margin-top: 5px; font-size: 13px; line-height: 1.5;"></p>
@@ -543,13 +541,12 @@
 
     <div class="modal-overlay" id="editModal">
         <div class="modal-box">
-            <h3 style="color: #f39c12; margin-bottom: 15px;"><i class="fa-solid fa-pen-to-square"></i> <span class="auto-trans" data-ar="تعديل حالة المفقود">تعديل حالة المفقود</span></h3>
+            <h3 style="color: #f39c12; margin-bottom: 15px;"><i class="fa-solid fa-pen-to-square"></i> <span class="auto-trans" data-ar="تعديل حالة المعثور عليه">تعديل حالة المعثور عليه</span></h3>
             <form id="editForm" method="POST">
-                <label style="font-weight: bold; color: var(--danger, #e74c3c);" class="auto-trans" data-ar="حالة البحث والتسليم">حالة البحث والتسليم</label>
+                <label style="font-weight: bold; color: #3498db;" class="auto-trans" data-ar="حالة الحفظ والتسليم">حالة الحفظ والتسليم</label>
                 <select name="newStatus" id="editStatus" required class="edit-select" oninvalid="this.setCustomValidity(document.body.getAttribute('data-lang') === 'en' ? 'Please fill out this field' : 'يرجى ملء هذا الحقل')" oninput="this.setCustomValidity('')">
-                    <option value="Searching" class="auto-trans" data-ar="جاري البحث عن المفقود">جاري البحث عن المفقود</option>
-                    <option value="Found" class="auto-trans" data-ar="جاري البحث عن المالك (في المستودع)">جاري البحث عن المالك (في المستودع)</option>
-                    <option value="Claimed" class="auto-trans" data-ar="تم تأكيد المالك (بانتظار التسليم)">تم تأكيد المالك (بانتظار التسليم)</option>
+                    <option value="Stored" class="auto-trans" data-ar="في المستودع">في المستودع</option>
+                    <option value="Claimed" class="auto-trans" data-ar="تم التأكد من المالك">تم التأكد من المالك</option>
                     <option value="Delivered" class="auto-trans" data-ar="تم التسليم">تم التسليم</option>
                 </select>
 
@@ -573,49 +570,49 @@
             "في المستودع": "Stored", "غير متوفر": "Not Available", "تم تأكيد المالك (بانتظار التسليم)": "Claimed (Pending Delivery)", "تم التأكد من المالك": "Claimed", "تم التسليم": "Delivered", "جاري البحث عن المفقود": "Searching for Lost Item", "جاري البحث عن المالك (في المستودع)": "Searching for Owner (In Storage)", "مفقود": "Lost", "معثور عليه": "Found", "قيد البحث": "Searching",
 
             "لوحة القيادة": "Dashboard", "المفقودات": "Lost Reports", "المعثورات": "Found Reports", "المطابقات": "Matches", "الموظفين": "Staff Mgmt",
-            "إدارة المفقودات": "Lost Items Management", "تتبع عمليات البحث وتسليم الأغراض المفقودة لأصحابها": "Track search operations and delivery of lost items to their owners",
-            "سجل المفقودات الحالي": "Current Lost Records", "تصدير إلى Excel": "Export to Excel",
-            "رقم البلاغ": "Report ID", "صاحب البلاغ": "Reporter", "الغرض المفقود": "Lost Item", "المكان والتاريخ": "Location & Date", "حالة البحث": "Search Status", "حالة التسليم": "Delivery Status", "الإجراءات": "Actions",
+            "إدارة المعثورات": "Found Items Management", "تتبع الأغراض التي تم العثور عليها وتخزينها في المطار": "Track items found and stored at the airport",
+            "سجل المعثورات الحالي": "Current Found Records", "تصدير إلى Excel": "Export to Excel",
+            "رقم البلاغ": "Report ID", "المُسلم للغرض": "Finder", "الغرض المعثور عليه": "Found Item", "مكان وتاريخ العثور": "Location & Date", "حالة الغرض": "Item Status", "حالة التسليم": "Delivery Status", "الإجراءات": "Actions",
 
-            "اسم الغرض:": "Item Name:", "الفئة:": "Category:", "اللون:": "Color:", "مكان الفقدان:": "Location:", "تاريخ الفقدان:": "Date Lost:", "اسم المُبلِغ:": "Reporter Name:", "الوصف الإضافي:": "Description:",
-            "تفاصيل المفقود": "Lost Item Details", "إغلاق": "Close", "تعديل حالة المفقود": "Edit Status", "حالة البحث والتسليم": "Search & Delivery Status", "تم التسليم للمالك": "Delivered to Owner", "حفظ التعديل": "Save Changes", "إلغاء": "Cancel",
+            "اسم الغرض:": "Item Name:", "الفئة:": "Category:", "اللون:": "Color:", "مكان العثور:": "Location:", "تاريخ العثور:": "Date Found:", "اسم المُسلم:": "Finder Name:", "الوصف الإضافي:": "Description:",
+            "تفاصيل المعثور عليه": "Found Item Details", "إغلاق": "Close", "تعديل حالة المعثور عليه": "Edit Status", "حالة الحفظ والتسليم": "Storage & Delivery Status", "مُسلم للمالك": "Delivered to Owner", "حفظ التعديل": "Save Changes", "إلغاء": "Cancel",
             "الوضع الليلي": "Dark Mode", "تسجيل خروج": "Logout",
-            "لا توجد بلاغات مفقودات حالياً.": "No lost reports available currently.",
+            "لا توجد بلاغات معثورات حالياً.": "No found reports available currently.",
 
             "أحمد خليل": "Ahmad Khalil", "سارة محمود": "Sara Mahmoud", "عمر زيد": "Omar Zaid", "فرح علي": "Farah Ali", "محمد خالد": "Mohammad Khaled", "ليلى حسن": "Laila Hassan", "زيد طارق": "Zaid Tareq", "رامي يوسف": "Rami Yousef", "نور الدين": "Noor Al-Deen", "عبدالله سالم": "Abdullah Salem", "دينا عثمان": "Dina Othman", "ياسين عمر": "Yaseen Omar", "ياسر كمال": "Yaser Kamal", "سامي خليل": "Sami Khalil", "ماجد علي": "Majed Ali", "حسام محمد": "Husam Mohammad", "رنا احمد": "Rana Ahmad", "عمر محمود": "Omar Mahmoud",
-            "سند الخصاونة": "Sanad Al-Khasawneh", "فيصل العبادي": "Faisal Al-Abbadi", "رندة المجالي": "Randa Al-Majali", "بشار العدوان": "Bashar Al-Adwan", "مها الطراونة": "Maha Al-Tarawneh", "سيف الدين": "Saif Al-Deen", "هبة صالح": "Heba Saleh", "وليد قاسم": "Waleed Qasem", "ندى يوسف": "Nada Yousef", "طارق سامي": "Tareq Sami",
+            "أنس محمود": "Anas Mahmoud", "يزن العبداللات": "Yazan Al-Abdallat", "رامي خليل": "Rami Khalil", "زيد المصري": "Zaid Al-Masri", "رائد الشمري": "Raed Al-Shammari", "علي درادكة": "Ali Daradkeh", "سامي حداد": "Sami Haddad", "طارق قاسم": "Tareq Qasem", "فادي النجار": "Fadi Al-Najjar", "موظف أمن": "Security Guard", "عامل نظافة": "Cleaner", "موظف خدمات": "Service Staff", "مسافر": "Passenger", "موظف مبيعات": "Salesperson", "موظف أمتعة": "Luggage Staff", "حارس أمن": "Security Guard", "موظف نظافة": "Cleaner", "موظف جوازات": "Passport Officer", "نادل": "Waiter", "عامل خدمات": "Service Worker",
 
-            "iPhone 17 أبيض، عليه كفر شفاف فيه خدوش خفيفة.": "White iPhone 17, with a clear case having slight scratches.",
-            "حقيبة يد سوداء صغيرة تحتوي على محفظة وبطاقات بنكية.": "Small black handbag containing a wallet and bank cards.",
-            "سماعات AirPods برو داخل علبة بيضاء.": "AirPods Pro inside a white case.",
-            "لابتوب Dell رمادي داخل شنطة سوداء.": "Grey Dell laptop inside a black bag.",
-            "جواز سفر أردني باسم محمد خالد.": "Jordanian passport in the name of Mohammad Khaled.",
-            "ساعة ذكية Apple Watch سوداء.": "Black Apple Watch smartwatch.",
-            "حقيبة سفر كبيرة لون أزرق عليها شريط أحمر.": "Large blue suitcase with a red ribbon.",
-            "هاتف سامسونج Galaxy S23 أسود.": "Black Samsung Galaxy S23 phone.",
-            "نظارة شمس Ray-Ban سوداء.": "Black Ray-Ban sunglasses.",
-            "محفظة جلد بني تحتوي على هوية ورخصة.": "Brown leather wallet containing ID and license.",
-            "جهاز iPad فضي.": "Silver iPad device.",
-            "حقيبة ظهر رمادية تحتوي على لابتوب وكتب.": "Grey backpack containing a laptop and books.",
-            "هاتف Google Pixel 8 أسود مع كفر أزرق.": "Black Google Pixel 8 phone with a blue case.",
-            "حقيبة لابتوب سوداء تحتوي على شاحن وماوس": "Black laptop bag containing a charger and mouse.",
-            "سماعات Beats حمراء لاسلكية.": "Red wireless Beats headphones.",
-            "ساعة كلاسيكية فضية بسوار معدني": "Silver classic watch with a metal band.",
-            "نظارة طبية بإطار أسود داخل علبة.": "Prescription glasses with a black frame inside a case.",
-            "جهاز Nintendo Switch مع حقيبة صغيرة": "Nintendo Switch device with a small bag.",
-            "مفتاح سيارة مرسيدس مع ميدالية جلدية": "Mercedes car key with leather keychain",
-            "كاميرا Canon احترافية مع عدسة 50mm": "Professional Canon camera with 50mm lens",
-            "ملف بلاستيكي أزرق يحتوي على شهادات جامعية": "Blue plastic folder containing university degrees",
-            "ساعة يد رولكس فضية": "Silver Rolex wristwatch",
-            "حقيبة ظهر للأطفال لونها وردي مع رسمة قطة": "Pink kids' backpack with a cat drawing",
+            "تم العثور على هاتف أبيض حديث داخل كفر شفاف.": "A modern white phone found inside a clear case.",
+            "حقيبة نسائية صغيرة سوداء تحتوي على بطاقات ومحفظة.": "Small black women's bag containing cards and a wallet.",
+            "علبة سماعات لاسلكية بيضاء.": "White wireless earphones case.",
+            "جهاز لابتوب داخل حقيبة سوداء.": "Laptop device inside a black bag.",
+            "وثيقة سفر (Passport) باسم شخص.": "Travel document (Passport) in a person's name.",
+            "ساعة يد ذكية سوداء.": "Black smartwatch.",
+            "شنطة سفر زرقاء كبيرة مع شريط ملون.": "Large blue suitcase with a colorful ribbon.",
+            "هاتف ذكي أسود.": "Black smartphone.",
+            "نظارات شمسية داكنة.": "Dark sunglasses.",
+            "محفظة بنية اللون.": "Brown wallet.",
+            "جهاز لوحي (تابلت) لونه فضي.": "Silver tablet device.",
+            "حقيبة ظهر رمادية اللون.": "Grey backpack.",
+            "هاتف ذكي أسود داخل غطاء أزرق.": "Black smartphone inside a blue cover.",
+            "حقيبة كمبيوتر محمولة بداخلها ملحقات.": "Laptop bag containing accessories.",
+            "سماعات رأس لاسلكية باللون الأحمر.": "Red wireless headphones.",
+            "ساعة يد فضية تقليدية.": "Traditional silver wristwatch.",
+            "نظارات طبية بإطار داكن داخل حافظة.": "Prescription glasses with a dark frame inside a case.",
+            "جهاز ألعاب محمول مع حقيبة": "Portable gaming device with bag",
+            "مفتاح سيارة من نوع مرسيدس عليه ميدالية": "Mercedes car key with a keychain",
+            "كاميرا تصوير سوداء كبيرة مع عدسة": "Large black camera with a lens",
+            "ملف بلاستيك أزرق مليء بالأوراق": "Blue plastic folder full of papers",
+            "ساعة معدنية لون فضي ماركة رولكس": "Silver metal Rolex watch",
+            "حقيبة أطفال زهرية اللون": "Pink kids' bag",
 
             "أبيض": "White", "أزرق": "Blue", "أسود": "Black", "بني": "Brown", "ذهبي": "Gold", "أخضر": "Green", "فضي": "Silver", "بيج": "Beige", "رمادي": "Grey", "أحمر": "Red", "وردي": "Pink",
             "لا يوجد وصف إضافي": "No extra description",
-            "مفتاح واحد مع ميدالية مكتوب عليها اسم طارق": "One key with a keychain bearing the name Tareq",
-            "في حقيبة صغيرة، الكاميرا غالية جداً": "In a small bag, camera is very expensive",
-            "أوراق رسمية تخص التخرج والجامعة": "Official graduation and university papers",
-            "ساعة كلاسيكية غالية الثمن": "Expensive classic watch",
-            "فيها ألعاب أطفال وبعض الملابس": "Contains kids toys and some clothes",
+            "مفتاح عليه ميدالية جلد": "Key with a leather keychain",
+            "كاميرا من نوع كانون": "Canon camera",
+            "يحتوي على شهادات جامعية": "Contains university certificates",
+            "تم العثور عليها على الطاولة": "Found on the table",
+            "عليها رسمة قطة وممتلئة بالأغراض": "Has a cat drawing and is full of items",
             "تم تحديث حالة الغرض بنجاح": "Item status updated successfully!"
         };
 
@@ -670,7 +667,7 @@
         function filterTable() {
             let input = document.getElementById("searchInput");
             let filter = input.value.toLowerCase();
-            let tbody = document.querySelector("#lostTable tbody");
+            let tbody = document.querySelector("#foundTable tbody");
             let tr = tbody.getElementsByTagName("tr");
 
             for (let i = 0; i < tr.length; i++) {
@@ -698,12 +695,12 @@
                 }
             });
 
-            var wb = XLSX.utils.table_to_book(clonedTable, { sheet: "Lost Items" });
-            filename = filename ? filename + '.xlsx' : 'lost_data.xlsx';
+            var wb = XLSX.utils.table_to_book(clonedTable, { sheet: "Found Items" });
+            filename = filename ? filename + '.xlsx' : 'found_data.xlsx';
             XLSX.writeFile(wb, filename);
         }
 
-        function openViewModal(name, category, color, loc, date, desc, reporter, image) {
+        function openViewModal(name, category, color, loc, date, desc, finder, image) {
             let nameEl = document.getElementById('viewName');
             nameEl.setAttribute('data-ar', name);
             nameEl.innerText = name;
@@ -729,9 +726,9 @@
             descEl.setAttribute('data-ar', descVal);
             descEl.innerText = descVal;
 
-            let repEl = document.getElementById('viewFinder');
-            repEl.setAttribute('data-ar', reporter);
-            repEl.innerText = reporter;
+            let fndEl = document.getElementById('viewFinder');
+            fndEl.setAttribute('data-ar', finder);
+            fndEl.innerText = finder;
 
             let imgElement = document.getElementById('viewImage');
             if (image && image !== 'default.jpg') {
@@ -747,11 +744,10 @@
         }
 
         function openEditModal(id, currentStatus) {
-            document.getElementById('editForm').action = '/update_status/lost/' + id;
+            document.getElementById('editForm').action = '/update_status/found/' + id;
 
             let select = document.getElementById('editStatus');
-            if (currentStatus === 'Searching') select.value = 'Searching';
-            else if (currentStatus === 'Found') select.value = 'Found';
+            if (currentStatus === 'Stored' || currentStatus === 'Found') select.value = 'Stored';
             else if (currentStatus === 'Delivered') select.value = 'Delivered';
             else select.value = 'Claimed';
 
